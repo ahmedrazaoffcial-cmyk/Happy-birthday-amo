@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak Amna 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #c9943a;
+  --gold-light: #e8c476;
+  --rose: #d4756b;
+  --rose-light: #f0a89e;
+  --dark: #2a1f14;
+  --text: #3d2b1a;
+  --green: #4a7c59;
+}
+
+html, body {
+  font-family: 'Crimson Pro', serif;
+  background: #050310;
+  overflow-x: hidden;
+}
+
+/* ── PAGES ── */
+.page {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem 1.5rem 6rem;
+  position: relative;
+  overflow-x: hidden;
+}
+.page.active { display: flex; }
+
+/* backgrounds */
+.bg-dark  { background: radial-gradient(ellipse at 20% 30%, #1a0f2e, #0d0820 60%, #050310); }
+.bg-rose  { background: radial-gradient(ellipse at 70% 20%, #fff0ee, #fde8e5 40%, #f5d0ca); }
+.bg-gold  { background: radial-gradient(ellipse at 30% 70%, #fdf3dc, #faeabd 50%, #f0d68a); }
+.bg-green { background: radial-gradient(ellipse at 60% 40%, #edf7f0, #d4edd9 50%, #b8dfc0); }
+.bg-final { background: radial-gradient(ellipse at 50% 50%, #1a0f2e, #0d0820 70%, #050310); }
+
+/* ── STARS / PETALS ── */
+.stars-wrap {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.star {
+  position: absolute; border-radius: 50%; background: #fff;
+  animation: twinkle var(--dur,3s) ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:.2; transform:scale(1); }
+  50%      { opacity:1;  transform:scale(1.4); }
+}
+.petal {
+  position: fixed; pointer-events: none; z-index: 0;
+  animation: fall linear infinite; opacity: .6;
+}
+@keyframes fall {
+  0%   { transform: translateY(-40px) rotate(0deg);   opacity:0; }
+  10%  { opacity: .6; }
+  90%  { opacity: .4; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+/* ── PAGE INNER ── */
+.pi {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: calc(100vh - 4rem);
+  width: 100%; position: relative; z-index: 1;
+  gap: .6rem;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fi { opacity:0; animation: slideUp .65s ease forwards; }
+.fi:nth-child(1){animation-delay:.05s}
+.fi:nth-child(2){animation-delay:.18s}
+.fi:nth-child(3){animation-delay:.31s}
+.fi:nth-child(4){animation-delay:.44s}
+.fi:nth-child(5){animation-delay:.57s}
+.fi:nth-child(6){animation-delay:.70s}
+.fi:nth-child(7){animation-delay:.83s}
+
+@keyframes pulse     { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+@keyframes moonGlow  { 0%,100%{filter:drop-shadow(0 0 15px rgba(201,148,58,.5))} 50%{filter:drop-shadow(0 0 35px rgba(201,148,58,.9))} }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 14%{transform:scale(1.15)} 28%{transform:scale(1)} 42%{transform:scale(1.1)} 70%{transform:scale(1)} }
+@keyframes tagFloat  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+/* ── PET TAGS ── */
+.pet-tag {
+  background: linear-gradient(135deg, var(--rose), var(--rose-light));
+  color: #fff; padding: .45rem 1.1rem; border-radius: 50px;
+  font-size: .95rem; font-style: italic;
+  box-shadow: 0 3px 12px rgba(212,117,107,.35);
+  animation: tagFloat 3s ease-in-out infinite;
+}
+.pet-tag:nth-child(2){animation-delay:.3s}
+.pet-tag:nth-child(3){animation-delay:.6s}
+.pet-tag:nth-child(4){animation-delay:.9s}
+.pet-tag:nth-child(5){animation-delay:1.2s}
+
+/* ── NEXT BUTTON ── */
+.nb {
+  margin-top: 1.4rem;
+  background: transparent; border: 1.5px solid currentColor;
+  padding: .75rem 2rem; font-family: 'Playfair Display', serif;
+  font-size: .95rem; letter-spacing: .18em; cursor: pointer;
+  text-transform: uppercase; position: relative; overflow: hidden;
+  transition: all .35s; border-radius: 2px;
+}
+.nb::before {
+  content:''; position:absolute; inset:0;
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .35s ease; z-index:-1;
+}
+.nb:hover::before { transform:scaleX(1); }
+.nb.gold  { color:var(--gold);  } .nb.gold::before  { background:var(--gold);  } .nb.gold:hover  { color:var(--dark); }
+.nb.rose  { color:var(--rose);  } .nb.rose::before  { background:var(--rose);  } .nb.rose:hover  { color:#fff; }
+.nb.green { color:var(--green); } .nb.green::before { background:var(--green); } .nb.green:hover { color:#fff; }
+.nb.wh    { color:#e8c476;      } .nb.wh::before    { background:#e8c476;      } .nb.wh:hover    { color:var(--dark); }
+.nb .ar   { margin-left:.4rem; display:inline-block; transition:transform .3s; }
+.nb:hover .ar { transform:translateX(5px); }
+
+/* ── DUA CARD ── */
+.dc {
+  background:#fff; border-radius:0 12px 12px 0;
+  padding:1.2rem 1.6rem; max-width:480px; width:100%; margin:.4rem 0;
+}
+
+/* ── PROMISE BOX ── */
+.pb {
+  background:linear-gradient(135deg,#fff9f0,#fff0ee);
+  border:1.5px solid var(--rose-light); border-radius:16px;
+  padding:1.6rem; max-width:480px; width:100%;
+  text-align:center; box-shadow:0 8px 30px rgba(212,117,107,.15);
+}
+
+/* ── AUDIO CARD ── */
+.ac {
+  background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(201,148,58,.4);
+  border-radius:20px; padding:1.8rem 2rem;
+  text-align:center; max-width:360px; width:100%;
+}
+.ac audio { width:100%; accent-color:var(--gold); }
+
+/* ── SURPRISE BTN ── */
+.sb {
+  border:2px solid var(--gold); background:transparent;
+  color:var(--gold-light); font-family:'Playfair Display',serif;
+  font-size:1.05rem; letter-spacing:.18em;
+  padding:.9rem 2.2rem; cursor:pointer;
+  position:relative; overflow:hidden;
+  transition:all .4s; text-transform:uppercase;
+}
+.sb::before {
+  content:''; position:absolute; inset:0;
+  background:var(--gold); transform:scaleX(0);
+  transform-origin:left; transition:transform .4s ease; z-index:-1;
+}
+.sb:hover::before { transform:scaleX(1); }
+.sb:hover { color:var(--dark); }
+
+/* ── DOTS ── */
+.dots {
+  position:fixed; bottom:1.2rem; left:50%;
+  transform:translateX(-50%);
+  display:flex; gap:.5rem; z-index:999;
+}
+.dot {
+  width:7px; height:7px; border-radius:50%;
+  background:rgba(150,120,80,.4); transition:all .3s;
+}
+.dot.on { background:var(--gold); transform:scale(1.4); }
+
+/* ── HELPERS ── */
+.tc { text-align:center; }
+.rel { position:relative; z-index:1; }
+</style>
+</head>
+<body>
+
+<!-- DOTS -->
+<div class="dots">
+  <div class="dot on"  id="d1"></div>
+  <div class="dot"     id="d2"></div>
+  <div class="dot"     id="d3"></div>
+  <div class="dot"     id="d4"></div>
+  <div class="dot"     id="d5"></div>
+  <div class="dot"     id="d6"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — SURPRISE
+══════════════════════════════════════════ -->
+<div id="p1" class="page bg-dark active">
+  <div class="stars-wrap" id="sw1"></div>
+  <div class="pi">
+
+    <div class="fi" style="font-size:4rem;animation:pulse 2s ease-in-out infinite;
+         filter:drop-shadow(0 0 20px rgba(201,148,58,.8));">🌙</div>
+
+    <h1 class="fi tc" style="font-family:'Playfair Display',serif;
+        font-size:clamp(2.2rem,6vw,4rem); color:var(--gold-light);
+        text-shadow:0 0 40px rgba(201,148,58,.6);">
+      Eid ul Adha
+    </h1>
+
+    <p class="fi tc" style="font-style:italic; color:rgba(255,255,255,.7);
+       font-size:1.2rem; letter-spacing:.05em;">
+      Kuch khaas hai tumhare liye...
+    </p>
+
+    <p class="fi tc" style="font-style:italic; color:rgba(255,255,255,.4);
+       font-size:.9rem; letter-spacing:.15em; text-transform:uppercase; margin-top:.3rem;">
+      A little surprise for my Amna
+    </p>
+
+    <button class="sb fi" style="margin-top:2rem;" onclick="go(2)">
+      Click Here To See It ✨
+    </button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — EID GREETING
+══════════════════════════════════════════ -->
+<div id="p2" class="page bg-rose">
+  <div class="stars-wrap" id="pw1"></div>
+  <div class="pi">
+
+    <div class="fi" style="font-size:4.5rem;animation:moonGlow 3s ease-in-out infinite;">🌙</div>
+
+    <h1 class="fi tc" style="font-family:'Playfair Display',serif;
+        font-size:clamp(2rem,5vw,3.2rem); color:var(--rose);">
+      Eid Mubarak
+    </h1>
+
+    <p class="fi tc" style="font-family:'Playfair Display',serif; font-style:italic;
+       font-size:clamp(1.5rem,4vw,2.5rem); color:var(--gold);">
+      Meri Amna Bacha
+    </p>
+
+    <div class="fi" style="width:80px;height:2px;
+         background:linear-gradient(90deg,transparent,var(--rose),transparent);
+         margin:.6rem auto;"></div>
+
+    <p class="fi tc" style="font-size:clamp(1rem,2.5vw,1.2rem);
+       color:var(--text); line-height:1.9; max-width:500px;">
+      Yeh Eid ul Adha tumhare liye bahut khaas hogi —<br>
+      kyunke is baar meri duaon mein sirf tumhara naam hai.<br>
+      Har qurbani ki khushbu mein tumhari yaad basi hai,<br>
+      har takbeer mein tumhare liye dua hai, meri jaan.
+    </p>
+
+    <button class="nb rose fi" onclick="go(3)">Aage Chalein <span class="ar">→</span></button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — LOVE / PET NAMES
+══════════════════════════════════════════ -->
+<div id="p3" class="page bg-gold">
+  <div class="stars-wrap" id="pw2"></div>
+  <div class="pi">
+
+    <div class="fi" style="font-size:3.5rem;animation:heartbeat 1.5s ease-in-out infinite;">❤️</div>
+
+    <h2 class="fi tc" style="font-family:'Playfair Display',serif;
+        font-size:clamp(1.6rem,4vw,2.8rem); color:var(--rose); margin:.6rem 0;">
+      Tum Meri Ho, Amna
+    </h2>
+
+    <div class="fi" style="display:flex;flex-wrap:wrap;gap:.7rem;
+         justify-content:center; margin:.6rem 0;">
+      <span class="pet-tag">Meri Bacha 🌸</span>
+      <span class="pet-tag">Mli Ladii 💛</span>
+      <span class="pet-tag">Mla Bacha 🌙</span>
+      <span class="pet-tag">Mli Bagam 👑</span>
+      <span class="pet-tag">Mli Amo 💕</span>
+    </div>
+
+    <p class="fi tc" style="font-size:clamp(1rem,2.5vw,1.2rem);
+       color:var(--text); line-height:1.9; max-width:460px; font-style:italic;">
+      In saari namon mein ek hi baat hai —<br>
+      ke tum sirf meri ho.<br>
+      Meri har khushi, meri har dua,<br>
+      mera dil... sab tumhara hai.
+    </p>
+
+    <button class="nb gold fi" onclick="go(4)">Aur Kuch Hai <span class="ar">→</span></button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 4 — DUA
+══════════════════════════════════════════ -->
+<div id="p4" class="page bg-green">
+  <div class="pi">
+
+    <div class="fi" style="font-size:3.5rem;">🕌</div>
+
+    <h2 class="fi tc" style="font-family:'Playfair Display',serif;
+        font-size:clamp(1.6rem,4vw,2.5rem); color:var(--green); margin-bottom:.8rem;">
+      Tumhare Liye Dua
+    </h2>
+
+    <div class="dc fi" style="border-left:4px solid var(--green);
+         box-shadow:0 4px 20px rgba(74,124,89,.12);">
+      <div style="font-size:1.4rem;margin-bottom:.4rem;">🤲</div>
+      <p style="font-size:clamp(.95rem,2vw,1.1rem);color:var(--text);
+         line-height:1.85;font-style:italic;">
+        Ya Allah, meri Amna ko hamesha khush rakhe,<br>
+        uski zindagi mein khushiyan bhar de,<br>
+        har takleef se dur rakhe,<br>
+        aur uske dil ko sukoon de. Ameen.
+      </p>
+    </div>
+
+    <div class="dc fi" style="border-left:4px solid var(--rose);
+         box-shadow:0 4px 20px rgba(212,117,107,.12);">
+      <div style="font-size:1.4rem;margin-bottom:.4rem;">✨</div>
+      <p style="font-size:clamp(.95rem,2vw,1.1rem);color:var(--text);
+         line-height:1.85;font-style:italic;">
+        Yeh qurbani ka din tum par,<br>
+        tumhare ghar par, tumhari family par<br>
+        Allah ki rehmat barsa de.<br>
+        Tum hamesha muskurati raho, meri jaan.
+      </p>
+    </div>
+
+    <button class="nb green fi" onclick="go(5)">Ek Wada Hai <span class="ar">→</span></button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 5 — PROMISE
+══════════════════════════════════════════ -->
+<div id="p5" class="page bg-rose">
+  <div class="stars-wrap" id="pw3"></div>
+  <div class="pi">
+
+    <h2 class="fi tc" style="font-family:'Playfair Display',serif;
+        font-size:clamp(1.6rem,4vw,2.8rem); color:var(--rose);">
+      Mera Wada, Meri Amna
+    </h2>
+
+    <p class="fi tc" style="font-size:1.4rem;letter-spacing:.3em;margin:.3rem 0 .6rem;">
+      🌸 ✨ 🌸
+    </p>
+
+    <div class="pb fi">
+      <p style="font-size:clamp(1rem,2.5vw,1.15rem);color:var(--text);
+         line-height:1.9;font-style:italic;margin-bottom:1rem;">
+        Jab bhi tum thako, main tumhare liye hoon.<br>
+        Jab bhi tum roo, meri baahein tumhare liye khuli hain.<br>
+        Har Eid, har khushi, har gham —<br>
+        main hamesha tumhare saath hoon,<br>
+        meri mli ladii, meri mli amo.
+      </p>
+      <p style="font-size:clamp(1rem,2.5vw,1.15rem);color:var(--text);
+         line-height:1.9;font-style:italic;margin-bottom:1rem;">
+        Yeh Eid ek yaad bane, ek promise bane —<br>
+        ke tum meri duniya ho,<br>
+        aur main tumhara hamesha rahonga. 🌙
+      </p>
+      <div style="font-family:'Playfair Display',serif;
+           font-size:1.2rem;color:var(--rose);">
+        — Tumhara Apna 💕
+      </div>
+    </div>
+
+    <button class="nb rose fi" onclick="go(6)">Last Surprise <span class="ar">→</span></button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 6 — AUDIO
+══════════════════════════════════════════ -->
+<div id="p6" class="page bg-final">
+  <div class="stars-wrap" id="sw2"></div>
+  <div class="pi">
+
+    <div class="fi" style="font-size:3.5rem;animation:moonGlow 3s ease-in-out infinite;">🌙</div>
+
+    <h1 class="fi tc" style="font-family:'Playfair Display',serif;
+        font-size:clamp(1.7rem,4vw,2.8rem); color:var(--gold-light);
+        text-shadow:0 0 30px rgba(201,148,58,.5);">
+      Eid Mubarak, Meri Amna
+    </h1>
+
+    <p class="fi tc" style="font-style:italic;color:rgba(255,255,255,.6);
+       font-size:1.05rem; margin-bottom:1rem;">
+      Yeh cheez sirf tumhare liye hai...
+    </p>
+
+    <div class="ac fi">
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;
+           color:var(--gold-light);margin-bottom:1rem;letter-spacing:.05em;">
+        🎵 Play Now
+      </div>
+      <audio controls>
+        <source src="1.ass" type="audio/mpeg">
+        Browser audio support nahi karta.
+      </audio>
+    </div>
+
+    <p class="fi tc" style="font-style:italic;color:rgba(255,255,255,.5);
+       font-size:1rem;margin-top:1.2rem;max-width:340px;line-height:1.8;">
+      Yeh dil ki awaaz hai, meri mla bacha —<br>
+      tumhare naam ki, tumhari khushiyon ki.<br>
+      Eid Mubarak 🌸
+    </p>
+
+  </div>
+</div>
+
+<script>
+let cur = 1;
+
+function go(n) {
+  document.getElementById('p' + cur).classList.remove('active');
+  document.getElementById('d' + cur).classList.remove('on');
+  cur = n;
+  const pg = document.getElementById('p' + cur);
+  pg.classList.add('active');
+  document.getElementById('d' + cur).classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  // re-trigger animations
+  pg.querySelectorAll('.fi').forEach(el => {
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+  });
+}
+
+function makeStars(id, n) {
+  const w = document.getElementById(id);
+  if (!w) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 3 + 1;
+    s.style.cssText = `width:${sz}px;height:${sz}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      --dur:${Math.random()*3+2}s;
+      animation-delay:${Math.random()*4}s;`;
+    w.appendChild(s);
+  }
+}
+
+function makePetals(id, n) {
+  const w = document.getElementById(id);
+  if (!w) return;
+  const ic = ['🌸','🌹','✿','❀','🌺'];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = ic[Math.floor(Math.random()*ic.length)];
+    p.style.cssText = `left:${Math.random()*100}%;
+      font-size:${Math.random()*.8+.8}rem;
+      animation-duration:${Math.random()*6+8}s;
+      animation-delay:${Math.random()*8}s;`;
+    w.appendChild(p);
+  }
+}
+
+makeStars('sw1', 80);
+makeStars('sw2', 80);
+makePetals('pw1', 15);
+makePetals('pw2', 12);
+makePetals('pw3', 15);
+</script>
+</body>
+</html>
